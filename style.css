@@ -1,0 +1,110 @@
+/* Pet Day: help and privacy pages. No scripts, and nothing loaded from other sites. */
+
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --text: #22222e;
+  --quiet: #5c5c70;
+  --rule: #dcdce6;
+  --link: #1f5fbf;
+  /* The widget's own panel and buttons. */
+  --panel: #2a2a3a;
+  --button: #5a5a7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191922;
+    --text: #e9e9f1;
+    --quiet: #a9a9bd;
+    --rule: #3a3a4a;
+    --link: #8fbcff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.bar, main, footer {
+  width: min(100% - 2rem, 42rem);
+  margin-inline: auto;
+}
+
+header { background: var(--panel); }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand img { border-radius: 9px; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+nav a {
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  background: var(--button);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+nav a:hover { background: #6d6d92; }
+
+nav a[aria-current="page"] { background: #ffffff; color: var(--panel); }
+
+h1 { margin: 2.25rem 0 0.5rem; font-size: 1.9rem; line-height: 1.2; text-wrap: balance; }
+h2 { margin: 2.5rem 0 0.5rem; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
+h3 { margin: 1.75rem 0 0.25rem; font-size: 1.0625rem; line-height: 1.4; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0; padding-left: 1.4rem; }
+li { margin: 0.35rem 0; }
+
+.date { color: var(--quiet); }
+
+main a, footer a { color: var(--link); overflow-wrap: anywhere; }
+
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+header a:focus-visible { outline-color: #ffd27a; }
+
+/* Drawn at one image pixel per game pixel, and shown at whole multiples of it. */
+.widget {
+  display: block;
+  width: 507px;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem 0;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 560px) {
+  .widget { width: 338px; }
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
